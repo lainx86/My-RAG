@@ -3,8 +3,10 @@ import os
 from langchain_openai import OpenAIEmbeddings
 from langchain_chroma import Chroma
 from langchain_text_splitters import RecursiveCharacterTextSplitter
+from langchain_core.documents import Document
 
-# Diasumsikan variabel `doc` sudah berisi satu LangChain Document.
+text = open("document.txt", encoding="utf-8").read()
+doc = Document(page_content=text, metadata={"source": "document.txt"})
 
 # Membagi dokumen menjadi chunk sekitar 512 karakter.
 splitter = RecursiveCharacterTextSplitter(
